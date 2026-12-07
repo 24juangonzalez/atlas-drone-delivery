@@ -23,7 +23,9 @@ class Assumptions:
 def cost_per_delivery(a: Assumptions) -> float:
     """Variable plus amortized cost of one delivery, excluding overhead and fees."""
     hardware = a.aircraft_cost_usd / a.aircraft_life_deliveries
-    labor = a.operator_cost_per_hour_usd / (a.aircraft_per_operator * a.deliveries_per_aircraft_hour)
+    labor = a.operator_cost_per_hour_usd / (
+        a.aircraft_per_operator * a.deliveries_per_aircraft_hour
+    )
     return (
         hardware
         + labor
